@@ -24,6 +24,12 @@ launch):
 No build step links them beyond HTTP — the frontend calls `/api/*` and Vite proxies/CORS handles the
 rest (see `CORS_ORIGIN` in `server/.env`).
 
+**Login is currently disabled** (`src/AuthGate.tsx` always renders its children, no gate) and
+**production builds (`vite build`, e.g. Vercel) run against a fully mocked backend**, not the real
+one — see **[src/mock/index.md](src/mock/index.md)**. This repo is currently configured for public
+demo hosting, not for a real deployment with real auth/data. Local `npm run dev` is unaffected and
+still talks to the real backend in `server/`.
+
 ## Not live — do not read these expecting them to affect the running app
 
 `backend/` (Java/Gradle), `db/` (SQL init scripts), `nginx/`, `assets/`, `release/`, `docs/` are all
@@ -41,9 +47,10 @@ backend" or "the database," it means `server/` and `server/db.js` — not these 
 | `api/` | `apiFetch`/`apiUpload`/`downloadFile` + the `API_ENDPOINTS` URL map | [src/api/index.md](src/api/index.md) |
 | `i18n/` | Korean/English translation dictionary (chrome-only coverage, not full-app) | [src/i18n/index.md](src/i18n/index.md) |
 | `data/` | Mostly-dead mock data; only `INITIAL_SBOM` is still used | [src/data/index.md](src/data/index.md) |
+| `mock/` | Fetch-intercepting mock backend for demo hosting (production builds only) | [src/mock/index.md](src/mock/index.md) |
 | `types.ts` | All shared TS types/interfaces, including `NavPath` (the page-routing enum) | — |
 | `App.tsx` | Authenticated app shell: header + sidebar + `currentNav` switch rendering one page from `pages/` | — |
-| `AuthGate.tsx` | Decides between `pages/auth/*` and `App.tsx` based on `AuthContext` | — |
+| `AuthGate.tsx` | Currently disabled — always renders `children` directly, no login screen | — |
 
 ## Backend structure (`server/`)
 
