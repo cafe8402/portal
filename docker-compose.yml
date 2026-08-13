@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - VITE_API_URL=http://localhost:8080/api/v1
+    depends_on:
+      - backend
+    restart: always
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=ksecportal
+      - DB_USER=ksec_user
+      - DB_PASSWORD=${DB_PASSWORD:-ksec_secret_2026}
+      - JWT_SECRET=${JWT_SECRET:-ksecportal_jwt_secret_key_super_secure_2026}
+    depends_on:
+      - db
+    restart: always
+
+  db:
+    image: postgres:15-alpine
+    container_name: ksecportal-db
+    environment:
+      - POSTGRES_DB=ksecportal
+      - POSTGRES_USER=ksec_user
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-ksec_secret_2026}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    restart: always
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/error-pages:/usr/share/nginx/html/error-pages:ro
+    depends_on:
+      - frontend
+      - backend
+    restart: always
+
+volumes:
+  pgdata:

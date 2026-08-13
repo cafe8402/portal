@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --sidebar-width: 220px;
+    --header-height: 60px;
+    --margin-desktop: 32px;
+    --margin-mobile: 16px;
+  }
+  
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    word-break: keep-all;
+  }
+}
+
+/* Custom scrollbar hiding or styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c2c6d8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #737687;
+}
+
+/* Font family classes */
+.font-display-kpi {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.font-headline-page {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.font-headline-page-mobile {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.font-section-title {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+.font-body-base {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+.font-code-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.font-label-caps {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Custom theme colors mapping - Professional Polish Theme */
+.bg-surface-container-lowest { background-color: #ffffff; }
+.bg-surface-container-low { background-color: #f8fafc; }
+.bg-surface-container { background-color: #f1f5f9; }
+.bg-surface-container-high { background-color: #e2e8f0; }
+.bg-surface-container-highest { background-color: #cbd5e1; }
+.bg-surface-bright { background-color: #ffffff; }
+.bg-surface { background-color: #f1f5f9; }
+.bg-surface-variant { background-color: #f1f5f9; }
+
+.bg-primary-container { background-color: #2563eb; }
+.bg-secondary-container { background-color: #e2e8f0; }
+.bg-tertiary-container { background-color: #3b82f6; }
+.bg-error-container { background-color: #fee2e2; }
+
+.text-on-surface { color: #1e293b; }
+.text-on-surface-variant { color: #64748b; }
+.text-on-primary-container { color: #ffffff; }
+.text-on-secondary-container { color: #334155; }
+.text-on-error-container { color: #991b1b; }
+
+.border-outline-variant { border-color: #e2e8f0; }
+.border-outline { border-color: #cbd5e1; }
+.border-surface-variant { border-color: #f1f5f9; }
+
+.text-primary { color: #2563eb; }
+.text-error { color: #dc2626; }
+.text-tertiary { color: #3b82f6; }
+.text-secondary { color: #64748b; }
+

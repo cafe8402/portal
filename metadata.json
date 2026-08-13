@@ -1,0 +1,6 @@
+{
+  "name": "KSecPortal",
+  "description": "실시간 정보보호 운영 및 ISMS-P 거버넌스 대시보드 포털",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
